@@ -40,6 +40,21 @@ const errMsg = (err, fallback) => apiErrorMessage(err, fallback)
 // A row's rates are fractions (released rows keep the ones they were paid at).
 const rowRatePct = (fraction) => `${fractionToPct(fraction)}%`
 const totalExpenses = (r) => (Number(r.expenses_materials) || 0) + (Number(r.expenses_other) || 0) + (Number(r.expenses_labor) || 0)
+
+// Status shown and filtered on. An unreleased commission that works out to
+// ₱0 has nothing to pay, so it's kept apart from the ones awaiting release.
+const STATUS_LABELS = { unreleased: 'Unreleased', not_applicable: 'No applicable commission', released: 'Released' }
+const statusOf = (r) => (r.is_released ? 'released' : (Number(r.amount) || 0) > 0 ? 'unreleased' : 'not_applicable')
+// Why a commission is ₱0, most specific first.
+function zeroReason(r) {
+  if (Number(r.rate) === 0) return 'The commission rate is 0%'
+  if (r.commission_type === 'project_management') {
+    if (!Number(r.project_cost)) return 'The project cost is ₱0'
+    if (r.method === 'actual') return 'Expenses are at or above the project cost'
+    if (Number(r.margin_rate) === 0) return 'The margin is 0%'
+  }
+  return 'The commission works out to ₱0'
+}
 const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100
 
 // Same formulas as the server (api/commissions.py), for the terms dialog's
@@ -115,13 +130,16 @@ export default function Commissions() {
     : activeEmployees.filter(e => isProjectManager(e.raw, row.project_manager))
 
   const rows = commissions
-    .map(r => ({ ...r, type_label: TYPE_LABELS[r.commission_type], amount_num: Number(r.amount) || 0 }))
+    .map(r => ({
+      ...r, type_label: TYPE_LABELS[r.commission_type], amount_num: Number(r.amount) || 0,
+      status: statusOf(r), status_label: STATUS_LABELS[statusOf(r)],
+    }))
     .filter(r => {
       const q = search.toLowerCase()
       const matchesSearch = !q || [r.project_name, r.project_reference_id, r.payee_name, r.project_manager]
         .some(v => v?.toLowerCase().includes(q))
       const matchesType = typeFilter === 'all' || r.commission_type === typeFilter
-      const matchesStatus = statusFilter === 'all' || (statusFilter === 'released' ? r.is_released : !r.is_released)
+      const matchesStatus = statusFilter === 'all' || r.status === statusFilter
       return matchesSearch && matchesType && matchesStatus
     })
 
@@ -131,6 +149,7 @@ export default function Commissions() {
   const toRelease = commissions.filter(r => !r.is_released).reduce((s, r) => s + (Number(r.amount) || 0), 0)
   const released = commissions.filter(r => r.is_released).reduce((s, r) => s + (Number(r.amount) || 0), 0)
   const readyCount = commissions.filter(r => !r.is_released && r.payee_employee_id && !r.payee_issue && Number(r.amount) > 0).length
+  const notApplicableCount = commissions.filter(r => statusOf(r) === 'not_applicable').length
 
   if (!isAdmin()) {
     return (
@@ -191,6 +210,12 @@ export default function Commissions() {
             <div className="bg-white border border-gray-200 rounded-lg px-4 py-3">
               <p className="text-xs text-gray-500">Unreleased</p>
               <p className="text-lg font-semibold text-gray-900 tabular-nums">{peso(toRelease)}</p>
+              {notApplicableCount > 0 && (
+                <button type="button" onClick={() => setStatusFilter('not_applicable')}
+                  className="text-[11px] text-gray-400 hover:text-gray-700 underline">
+                  {notApplicableCount} with no applicable commission
+                </button>
+              )}
             </div>
             <div className="bg-white border border-gray-200 rounded-lg px-4 py-3">
               <p className="text-xs text-gray-500">Ready to release</p>
@@ -218,6 +243,7 @@ export default function Commissions() {
             <select id="commission-status-filter" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
               className="border border-gray-300 rounded-md text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400">
               <option value="unreleased">Unreleased</option>
+              <option value="not_applicable">No applicable commission</option>
               <option value="released">Released</option>
               <option value="all">All status</option>
             </select>
@@ -249,7 +275,7 @@ export default function Commissions() {
                   <th className="text-left px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">Basis</th>
                   <SortableHeader label="Amount" field="amount_num" sortKey={sortKey} sortDir={sortDir} onSort={toggle} className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide" align="right" />
                   <SortableHeader label="Payable To" field="payee_name" sortKey={sortKey} sortDir={sortDir} onSort={toggle} className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide" />
-                  <SortableHeader label="Status" field="is_released" sortKey={sortKey} sortDir={sortDir} onSort={toggle} className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide" />
+                  <SortableHeader label="Status" field="status_label" sortKey={sortKey} sortDir={sortDir} onSort={toggle} className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide" />
                   <th className="px-4 py-3" />
                 </tr>
               </thead>
@@ -379,6 +405,13 @@ export default function Commissions() {
                             {r.released_date && (
                               <span className="text-[11px] text-gray-400 mt-1">{format(new Date(r.released_date + 'T00:00:00'), 'MMM d, yyyy')}</span>
                             )}
+                          </span>
+                        ) : r.status === 'not_applicable' ? (
+                          <span className="inline-flex flex-col">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 w-fit">
+                              No applicable commission
+                            </span>
+                            <span className="text-[11px] text-gray-400 mt-1">{zeroReason(r)}</span>
                           </span>
                         ) : (
                           <button onClick={() => openRelease(r)} disabled={!canRelease} title={releaseHint}
