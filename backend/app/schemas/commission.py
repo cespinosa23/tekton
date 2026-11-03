@@ -28,6 +28,9 @@ class CommissionRow(BaseModel):
     project_id: int
     project_name: str
     project_reference_id: Optional[str] = None
+    # Client and site, as on the Projects page cards.
+    project_owner: Optional[str] = None
+    project_address: Optional[str] = None
     project_manager: Optional[str] = None
     project_status: Optional[str] = None
     # True only for a released commission kept visible on an archived project.

@@ -1,10 +1,17 @@
+// Whether a record's address was entered in the structured fields. Country
+// alone doesn't count: it defaults to "Philippines" on every record, so older
+// ones whose real address is only in the free-text `address` column would
+// otherwise show just "Philippines".
+const hasStructuredAddress = (o) =>
+  [o.address_line1, o.address_line2, o.city, o.state_province, o.postal_code].some(Boolean)
+
 // Joins structured address fields (address_line1/2, city, state_province, postal_code,
 // country) for display; falls back to the old free-text `address` column for records
 // that haven't been re-entered into the new fields yet. Shared by Company and Project.
 export function formatAddress(o) {
   if (!o) return ''
-  const parts = [o.address_line1, o.address_line2, o.city, o.state_province, o.postal_code, o.country].filter(Boolean)
-  return parts.length ? parts.join(', ') : (o.address || '')
+  if (!hasStructuredAddress(o) && o.address) return o.address
+  return [o.address_line1, o.address_line2, o.city, o.state_province, o.postal_code, o.country].filter(Boolean).join(', ')
 }
 
 // Same structured fields as formatAddress, but arranged as document-style lines:
@@ -13,9 +20,9 @@ export function formatAddress(o) {
 // structured fields are set. Used for Preview/PDF/DOCX/print output.
 export function formatAddressLines(o) {
   if (!o) return []
+  if (!hasStructuredAddress(o) && o.address) return [o.address]
   const cityLine = [o.city, o.state_province, o.postal_code, o.country].filter(Boolean).join(', ')
-  const lines = [o.address_line1, o.address_line2, cityLine].filter(Boolean)
-  return lines.length ? lines : (o.address ? [o.address] : [])
+  return [o.address_line1, o.address_line2, cityLine].filter(Boolean)
 }
 
 // formatAddressLines joined with '\n' — the multi-line convention this codebase's

@@ -249,6 +249,17 @@ def _payee_issue(project: Project, ctype: str, commission: Commission | None, pa
     return None
 
 
+def _project_address(project: Project) -> str:
+    """Same as the frontend's formatAddress (lib/address.js): the structured
+    fields joined, else the older single address column. Country alone
+    doesn't count as structured — it defaults to "Philippines" everywhere."""
+    lines = [project.address_line1, project.address_line2, project.city,
+             project.state_province, project.postal_code]
+    if not any(lines) and project.address:
+        return project.address
+    return ", ".join(p for p in lines + [project.country] if p)
+
+
 def _row(project: Project, ctype: str, commission: Commission | None, expenses: Expenses,
          defaults: dict[str, Terms], payee: Employee | None = None) -> CommissionRow:
     terms = _terms(ctype, commission, defaults)
@@ -265,6 +276,8 @@ def _row(project: Project, ctype: str, commission: Commission | None, expenses: 
         project_id=project.id,
         project_name=project.project_name,
         project_reference_id=project.reference_id,
+        project_owner=project.owner_company_name,
+        project_address=_project_address(project) or None,
         project_manager=project.project_manager,
         project_status=project.status,
         project_archived=bool(project.archived),

@@ -7,7 +7,7 @@ import Layout from '../components/Layout'
 import { getCommissions, getCommissionRates, setCommissionTerms, setCommissionPayee, releaseCommission, reverseCommission } from '../api/commissions'
 import { getEmployees } from '../api/employees'
 import { useAuth } from '../context/AuthContext'
-import { Search, Lock, ArrowUpRight, X, RotateCcw, Settings as SettingsIcon, Pencil } from 'lucide-react'
+import { Search, Lock, ArrowUpRight, X, RotateCcw, Settings as SettingsIcon, Pencil, User, MapPin } from 'lucide-react'
 import { useSortable } from '../hooks/useSortable'
 import { SortableHeader } from '../components/SortableHeader'
 import { useElementHeight } from '../hooks/useElementHeight'
@@ -136,7 +136,7 @@ export default function Commissions() {
     }))
     .filter(r => {
       const q = search.toLowerCase()
-      const matchesSearch = !q || [r.project_name, r.project_reference_id, r.payee_name, r.project_manager]
+      const matchesSearch = !q || [r.project_name, r.project_reference_id, r.payee_name, r.project_manager, r.project_owner, r.project_address]
         .some(v => v?.toLowerCase().includes(q))
       const matchesType = typeFilter === 'all' || r.commission_type === typeFilter
       const matchesStatus = statusFilter === 'all' || r.status === statusFilter
@@ -232,7 +232,7 @@ export default function Commissions() {
             <div className="relative flex-1 min-w-[220px] max-w-sm">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input id="commission-search" className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-400"
-                placeholder="Search project, reference, or payee..." value={search} onChange={e => setSearch(e.target.value)} />
+                placeholder="Search project, client, address, or payee..." value={search} onChange={e => setSearch(e.target.value)} />
             </div>
             <select id="commission-type-filter" value={typeFilter} onChange={e => setTypeFilter(e.target.value)}
               className="border border-gray-300 rounded-md text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400">
@@ -303,6 +303,17 @@ export default function Commissions() {
                         <p className="text-xs text-gray-400 font-mono">
                           {r.project_reference_id || '—'}{r.project_status && r.project_status !== 'Active' ? ` · ${r.project_status}` : ''}
                         </p>
+                        {/* Client and site — same as the Projects page cards. */}
+                        {r.project_owner && (
+                          <p className="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
+                            <User size={12} className="flex-shrink-0" /><span>{r.project_owner}</span>
+                          </p>
+                        )}
+                        {r.project_address && (
+                          <p className="mt-0.5 flex items-start gap-1.5 text-xs text-gray-500 max-w-xs">
+                            <MapPin size={12} className="flex-shrink-0 mt-0.5" /><span>{r.project_address}</span>
+                          </p>
+                        )}
                         {r.project_archived && (
                           <span className="mt-1 inline-block px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-500"
                             title="Project is archived — only its released commissions are shown, so they can still be reversed">
