@@ -67,7 +67,7 @@ export default function MaterialsTab({ stickyOffset = 0, range = {} }) {
   const { data: projects = [] } = useQuery({ queryKey: ['projects'], queryFn: getProjects })
   const { data: materials = [] } = useQuery({ queryKey: ['materials'], queryFn: getMaterials })
   const { data: suppliers = [] } = useQuery({ queryKey: ['suppliers'], queryFn: getSuppliers })
-  const { data: inventoryRecords = [], refetch: refetchInventory } = useQuery({
+  const { data: inventoryRecords = [] } = useQuery({
     queryKey: ['inventory'],
     queryFn: getInventory,
     refetchOnWindowFocus: true,
@@ -516,7 +516,7 @@ export default function MaterialsTab({ stickyOffset = 0, range = {} }) {
                     </div>
                     {formData.materials.length === 0 ? (
                       <p className="text-sm text-gray-400 text-center py-4 border border-dashed border-gray-200 rounded-lg">
-                        No materials added. Click "Add Line" to add materials.
+                        No materials added. Click &quot;Add Line&quot; to add materials.
                       </p>
                     ) : (
                       <div className="overflow-x-auto border border-gray-200 rounded-lg">

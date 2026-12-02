@@ -13,11 +13,26 @@ jobs:
   backend-tests:
     name: Backend tests
     runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-password
+          MYSQL_DATABASE: tekton_ci
+          MYSQL_USER: tekton_ci
+          MYSQL_PASSWORD: ci-only-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
     defaults:
       run:
         working-directory: backend
     env:
-      DB_HOST: localhost
+      DB_HOST: 127.0.0.1
       DB_PORT: "3306"
       DB_NAME: tekton_ci
       DB_USER: tekton_ci
@@ -35,6 +50,7 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - run: python -m pip install --upgrade pip
       - run: pip install -r requirements.txt
+      - run: alembic upgrade head
       - run: python -m pytest -q
 
   frontend-build:
@@ -51,4 +67,5 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm run build

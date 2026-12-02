@@ -16,7 +16,7 @@ import {
 } from '../api/settings'
 import {
   Plus, Trash2, Pencil, Check, X,
-  Users, MapPin, Building2, Tag, Ruler, Package, Truck, AlertTriangle, LogOut, ShieldAlert, UserCircle
+  Users, MapPin, Building2, Tag, Ruler, AlertTriangle, LogOut, ShieldAlert, UserCircle
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { formatCompanyAddress } from '../lib/company'
@@ -1057,7 +1057,7 @@ export default function Settings() {
               </div>
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">Payment Method</label>
-                <p className="text-xs text-gray-400 mb-1">Printed exactly as typed on this company's quotations</p>
+                <p className="text-xs text-gray-400 mb-1">Printed exactly as typed on this company&apos;s quotations</p>
                 <textarea value={companyForm.payment_method} rows={5}
                   onChange={e => setCompanyForm(p => ({ ...p, payment_method: e.target.value }))}
                   placeholder={'Cash, cheque, or bank deposit. Kindly remit payments to the following account:\nBank            :  Metropolitan Bank & Trust Company (METROBANK)\nAccount Name  :  Alfredo Y. Gomez Electrical Contractor\nAccount No.     :  306-7-306517020'}

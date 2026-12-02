@@ -30,7 +30,7 @@ export default function CompleteRegistration() {
           last_name: data.last_name || '',
           middle_name: data.middle_name || '',
         }))
-      } catch (err) {
+      } catch {
         setError('Invalid or expired registration link')
       } finally {
         setFetching(false)

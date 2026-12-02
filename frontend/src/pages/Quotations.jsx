@@ -1115,7 +1115,7 @@ export default function Quotations() {
           <div className="text-center py-20 text-gray-400">
             <FileText size={48} className="mx-auto mb-4 text-gray-300" />
             <p className="text-lg font-medium text-gray-600">No quotations yet</p>
-            <p className="text-sm mt-1">Click "New Quotation" to create your first one.</p>
+            <p className="text-sm mt-1">Click &quot;New Quotation&quot; to create your first one.</p>
           </div>
         ) : filteredQuotes.length === 0 ? (
           <div className="text-center py-12 text-gray-400">

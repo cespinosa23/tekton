@@ -33,7 +33,7 @@ export default function MarkPaidDialog({ billing, projectName, onConfirm, onCanc
             <label className="block text-xs font-medium text-gray-700 mb-1">Date paid *</label>
             <input type="date" value={paidDate} max={today} onChange={e => setPaidDate(e.target.value)} autoFocus required
               className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-400" />
-            {paidDate > today && <p className="text-xs text-red-600 mt-1">The paid date can't be in the future.</p>}
+            {paidDate > today && <p className="text-xs text-red-600 mt-1">The paid date can&apos;t be in the future.</p>}
             <p className="text-xs text-gray-500 mt-1.5">This becomes the paid date, and a Payment of {fmt(billing.amount)} is recorded in Transactions on this date.</p>
           </div>
           <div className="flex justify-end gap-2 pt-1">

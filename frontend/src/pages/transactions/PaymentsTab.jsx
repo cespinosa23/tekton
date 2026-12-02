@@ -7,10 +7,10 @@ import { Plus, Search, Eye, Pencil, Trash2, Archive, X, Banknote, Receipt, Arrow
 import { useSortable } from '../../hooks/useSortable'
 import { SortableHeader } from '../../components/SortableHeader'
 import { useElementHeight } from '../../hooks/useElementHeight'
-import { TYPE_COLORS, fmt } from './constants'
+import { fmt } from './constants'
 import ProjectCombobox from '../../components/ProjectCombobox'
 import {
-  getProjects, getSettings,
+  getProjects,
   createTransaction, updateTransaction, archiveTransaction
 } from '../../api/transactions'
 import { listTransactions } from '../../api/lists'

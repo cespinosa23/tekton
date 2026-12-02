@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   format, startOfWeek, startOfMonth, startOfYear,
   endOfWeek, endOfMonth, endOfYear, eachDayOfInterval,
-  isSameMonth, isToday, isSameDay, parseISO
+  isToday, isSameDay, parseISO
 } from 'date-fns'
 import Layout from '../components/Layout'
 import WeatherCard from '../components/WeatherCard'

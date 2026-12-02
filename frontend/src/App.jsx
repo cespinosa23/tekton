@@ -2,7 +2,6 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
-import Layout from './components/Layout'
 import Employees from './pages/Employees'
 import Attendance from './pages/Attendance'
 import Materials from './pages/Materials'
@@ -37,17 +36,6 @@ function PublicOnlyRoute({ children }) {
   const { user, loading } = useAuth()
   if (loading) return null
   return user ? <Navigate to="/dashboard" replace /> : children
-}
-
-function Placeholder({ title }) {
-  return (
-    <Layout>
-      <div className="p-8">
-        <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
-        <p className="text-sm text-gray-500 mt-1">Coming soon</p>
-      </div>
-    </Layout>
-  )
 }
 
 export default function App() {

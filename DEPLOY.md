@@ -164,13 +164,25 @@ print('Roles seeded.')
 ### Register the First Admin User
 
 ```bash
-python3 -c "
+read -r -p "Admin email: " TEKTON_ADMIN_EMAIL
+read -r -s -p "Admin password: " TEKTON_ADMIN_PASSWORD
+printf '\n'
+export TEKTON_ADMIN_EMAIL TEKTON_ADMIN_PASSWORD
+
+python3 - <<'PY'
+import os
+
 from app.db.database import SessionLocal
 from app.models.user import User
 from app.models.role import Role, UserRole
 from app.core.security import hash_password
+
 db = SessionLocal()
-user = User(email='caloy.summon@gmail.com', hashed_password=hash_password('T3kt0n2026!'), is_active=True)
+user = User(
+    email=os.environ["TEKTON_ADMIN_EMAIL"],
+    hashed_password=hash_password(os.environ["TEKTON_ADMIN_PASSWORD"]),
+    is_active=True,
+)
 db.add(user)
 db.flush()
 role = db.query(Role).filter(Role.name == 'Admin').first()
@@ -178,10 +190,14 @@ db.add(UserRole(user_id=user.id, role_id=role.id))
 db.commit()
 print('Admin user created.')
 db.close()
-"
+PY
+
+unset TEKTON_ADMIN_EMAIL TEKTON_ADMIN_PASSWORD
 ```
 
-> Change `admin@yourdomain.com` and `ChangeMe123!` to your own values. Log in via the app and change the password immediately.
+Use a unique, strong password. Do not place credentials in the script or commit them.
+If a password from an earlier version of this guide was used anywhere, rotate it;
+editing this file does not remove older commits from Git history.
 
 ---
 

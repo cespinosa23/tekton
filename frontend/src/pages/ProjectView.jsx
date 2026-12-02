@@ -20,7 +20,7 @@ import { useElementHeight } from '../hooks/useElementHeight'
 import { formatAddress } from '../lib/address'
 import {
   ArrowLeft, MapPin, User, Calendar,
-  Banknote, Receipt, Package, Users, CheckCircle, Clock, XCircle, X,
+  Banknote, Receipt, Package, Users, CheckCircle, Clock, X,
   Building2, Tag, FileText, Hash, TrendingUp, TrendingDown, Lock, Printer, AlertTriangle, Link2, Trash2
 } from 'lucide-react'
 import { apiErrorMessage } from '../utils/apiError'
@@ -61,7 +61,6 @@ export default function ProjectView() {
   const location = useLocation()
   // Other pages can open a specific tab, e.g. Transactions → "Open billing".
   const [activeTab, setActiveTab] = useState(location.state?.tab || 'transactions')
-  const [scopeNotes, setScopeNotes] = useState({})
   const [selectedTx, setSelectedTx] = useState(null)
   const emptyDpForm = {
     billing_date: '', dp_amount: '', retention_amount: '', scope_description: '', notes: '',
@@ -1188,9 +1187,9 @@ export default function ProjectView() {
                 <li>The next progress billing will start again from {removeBillingFor.previous_percentage}%.</li>
               )}
               {removeBillingFor.billing_type === 'down_payment' && (
-                <li>This is the down payment setup, so the project's billing starts over from scratch.</li>
+                <li>This is the down payment setup, so the project&apos;s billing starts over from scratch.</li>
               )}
-              <li>Billing numbers aren't reused: a re-entered billing gets a new number, so any letter already printed for {formatBillingSerial(removeBillingFor)} should be discarded.</li>
+              <li>Billing numbers aren&apos;t reused: a re-entered billing gets a new number, so any letter already printed for {formatBillingSerial(removeBillingFor)} should be discarded.</li>
             </ul>
             <p className="text-sm text-red-600 font-medium mb-5">This cannot be undone.</p>
             <div className="flex justify-end gap-2">

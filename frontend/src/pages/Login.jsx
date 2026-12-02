@@ -33,7 +33,7 @@ export default function Login() {
       const { data: userData } = await client.get('/auth/me')
       login(tokenData.access_token, userData)
       navigate('/dashboard')
-    } catch (err) {
+    } catch {
       setError('Invalid email or password')
     } finally {
       setLoading(false)
@@ -46,7 +46,7 @@ export default function Login() {
     try {
       await client.post(`/users/forgot-password?email=${encodeURIComponent(forgotEmail)}`)
       setForgotSent(true)
-    } catch (err) {
+    } catch {
       setForgotSent(true) // Still show success to avoid email enumeration
     } finally {
       setForgotLoading(false)
@@ -100,7 +100,7 @@ export default function Login() {
         {showForgot && !forgotSent && (
           <>
             <p className="text-sm text-gray-500 mb-4">
-              Enter your email and we'll send you a link to reset your password.
+              Enter your email and we&apos;ll send you a link to reset your password.
             </p>
             <form onSubmit={handleForgotPassword} className="space-y-4">
               <div>

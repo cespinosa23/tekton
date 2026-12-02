@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import { toast } from 'sonner'
-import { RotateCcw, Trash2, X, AlertTriangle, ChevronUp, ChevronDown, ChevronsUpDown, Lock } from 'lucide-react'
+import { RotateCcw, Trash2, AlertTriangle, ChevronUp, ChevronDown, ChevronsUpDown, Lock } from 'lucide-react'
 import Layout from '../components/Layout'
 import { useAuth } from '../context/AuthContext'
 import { usePermissions } from '../hooks/usePermissions'
@@ -80,7 +80,7 @@ function ConfirmDeleteModal({ item, onConfirm, onCancel, loading }) {
             You are about to permanently delete <strong>{item.label}</strong> and <strong>every record related to it</strong>.
           </p>
           {impactLoading && <p className="text-sm text-gray-500">Checking related records…</p>}
-          {impactError && <p className="text-sm text-red-600">Couldn't load the related records. Close this and try again.</p>}
+          {impactError && <p className="text-sm text-red-600">Couldn&apos;t load the related records. Close this and try again.</p>}
           {impact && (related.length > 0 ? (
             <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3">
               <p className="text-xs font-semibold text-red-700 uppercase tracking-wide mb-2">These will also be wiped out</p>
@@ -407,7 +407,7 @@ export default function Archive() {
     employees:    { columns: ['Name', 'Email', 'Status', 'Date Hired', 'Archived By'],              rows: employeeRows,    restoreFn: id => handleRestore('employees', id),    deleteFn: (id, row) => setConfirmDelete({ id, type: 'employees',    label: row.cells[0] }),    isPending: restoreEmp.isPending || deleteEmp.isPending },
     projects:     { columns: ['Project Name', 'Owner', 'Status', 'Archived By'],                    rows: projectRows,     restoreFn: id => handleRestore('projects', id),     deleteFn: (id, row) => setConfirmDelete({ id, type: 'projects',     label: row.cells[0] }),    isPending: restorePrj.isPending || deletePrj.isPending },
     materials:    { columns: ['Name / Size', 'Type', 'Unit', 'Archived By'],                        rows: materialRows,    restoreFn: id => handleRestore('materials', id),    deleteFn: (id, row) => setConfirmDelete({ id, type: 'materials',    label: row.cells[0] }),    isPending: restoreMat.isPending || deleteMat.isPending },
-    transactions: { columns: ['Type', 'Date', 'Project', 'Amount', 'Archived By'],                  rows: transactionRows, restoreFn: id => handleRestore('transactions', id), deleteFn: (id, row) => setConfirmDelete({ id, type: 'transactions', label: `Transaction #${id}` }), isPending: restoreTx.isPending || deleteTx.isPending },
+    transactions: { columns: ['Type', 'Date', 'Project', 'Amount', 'Archived By'],                  rows: transactionRows, restoreFn: id => handleRestore('transactions', id), deleteFn: id => setConfirmDelete({ id, type: 'transactions', label: `Transaction #${id}` }), isPending: restoreTx.isPending || deleteTx.isPending },
     suppliers:    { columns: ['Name', 'Contact Person', 'Phone', 'Archived By'],                    rows: supplierRows,    restoreFn: id => handleRestore('suppliers', id),    deleteFn: (id, row) => setConfirmDelete({ id, type: 'suppliers',    label: row.cells[0] }),    isPending: restoreSup.isPending || deleteSup.isPending },
   }
 

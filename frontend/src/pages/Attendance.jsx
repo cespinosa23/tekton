@@ -139,15 +139,6 @@ export default function Attendance() {
 
   const closeForm = () => { setFormOpen(false); setEditingAttendance(null); setFormData(emptyForm); setSelectedEmployees([]); setEmpSearch('') }
 
-  const handleEmployeeChange = (e) => {
-    const emp = employees.find(x => x.id === parseInt(e.target.value))
-    setFormData(prev => calculateSalaries({
-      ...prev,
-      employee_id: emp?.id || '',
-      employee_name: emp ? `${emp.first_name} ${emp.last_name}` : '',
-    }, emp))
-  }
-
   const handleProjectChange = (id) => {
     const proj = projects.find(x => x.id === id)
     setFormData(prev => ({ ...prev, project_id: proj?.id || '', project_name: proj?.project_name || '' }))
@@ -275,7 +266,7 @@ export default function Attendance() {
     })
   }
 
-  const updateSplitField = (field, value, isRegular = false) => {
+  const updateSplitField = (field, value) => {
     setSplitFormData(prev => {
       const updated = { ...prev, [field]: value }
       if (field === 'regular_time_in' || field === 'regular_time_out')
@@ -304,11 +295,6 @@ export default function Attendance() {
       },
       onError: () => toast.error('Failed to log split assignment'),
     })
-  }
-
-  const getWeekDays = () => {
-    const start = startOfWeek(selectedDate, { weekStartsOn: 1 })
-    return Array.from({ length: 7 }, (_, i) => addDays(start, i))
   }
 
   const getDateRange = () => {
@@ -766,7 +752,7 @@ export default function Attendance() {
                     </p>
                   )}
                   {!editingAttendance && (
-                    <p className="mt-2 text-xs text-gray-400">Salary calculated per employee's rate on save</p>
+                    <p className="mt-2 text-xs text-gray-400">Salary calculated per employee&apos;s rate on save</p>
                   )}
                 </div>
 

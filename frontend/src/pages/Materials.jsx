@@ -346,7 +346,7 @@ export default function Materials() {
             <div className="bg-white rounded-lg shadow-xl w-full max-w-sm m-4 p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Archive Material</h3>
               <p className="text-sm text-gray-500 mb-6">
-                Are you sure you want to archive <strong>"{deleteMaterial.rating_size}"</strong>?
+                Are you sure you want to archive <strong>&quot;{deleteMaterial.rating_size}&quot;</strong>?
               </p>
               <div className="flex justify-end gap-2">
                 <button onClick={() => setDeleteMaterial(null)} className="px-4 py-2 text-sm border border-gray-300 rounded-md hover:bg-gray-50">Cancel</button>

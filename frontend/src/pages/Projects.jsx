@@ -12,7 +12,7 @@ import { getEmployees } from '../api/employees'
 import { getProjectTotals, totalsFor } from '../api/reports'
 import {
   Plus, Search, Eye, Pencil, Trash2, Archive,
-  MapPin, User, Calendar, X, Filter, Link2
+  MapPin, User, Calendar, X, Link2
 } from 'lucide-react'
 import { usePermissions } from '../hooks/usePermissions'
 import { useAuth } from '../context/AuthContext'
@@ -804,7 +804,7 @@ export default function Projects() {
             <div className="bg-white rounded-lg shadow-xl w-full max-w-sm m-4 p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Archive Project</h3>
               <p className="text-sm text-gray-500 mb-6">
-                Are you sure you want to archive <strong>"{deleteProject.project_name}"</strong>?
+                Are you sure you want to archive <strong>&quot;{deleteProject.project_name}&quot;</strong>?
               </p>
               <div className="flex justify-end gap-2">
                 <button onClick={() => setDeleteProject(null)} className="px-4 py-2 text-sm border border-gray-300 rounded-md hover:bg-gray-50">Cancel</button>

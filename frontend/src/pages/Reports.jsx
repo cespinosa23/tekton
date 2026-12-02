@@ -244,7 +244,7 @@ export default function Reports() {
               <p className="text-sm text-gray-400 text-center py-8">No payment data</p>
             ) : (
               <div className="space-y-3">
-                {topClients.map((c, i) => (
+                {topClients.map(c => (
                   <div key={c.name}>
                     <div className="flex items-center justify-between text-sm mb-1">
                       <span className="text-gray-700 truncate max-w-[60%]">{c.name}</span>
