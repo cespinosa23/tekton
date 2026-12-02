@@ -62,3 +62,6 @@ frontend build for pushes to `main` and pull requests targeting `main`.
 sample data and demo accounts with fixed credentials. Use it only with a
 disposable local database; its `--reset` option is destructive. Never run it
 against production.
+
+For a portable status and handoff for AI-assisted development, see
+[`DEVELOPMENT_HANDOFF.md`](./DEVELOPMENT_HANDOFF.md).
