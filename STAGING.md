@@ -107,11 +107,15 @@ nano .env
 ### Run Migrations
 
 ```bash
+alembic upgrade 39da0c033061
+alembic stamp f5d7fa826dc4
 alembic upgrade head
 ```
 
-This runs against a **completely empty** `tekton_staging` database, so it's a good
-real-world test that the full migration chain still works end to end.
+The history has two initial-schema roots, so a direct `alembic upgrade head`
+fails on an empty database. These steps apply the original linear history,
+stamp its server-bootstrap merge point, then apply later changes. This tests the
+full supported migration path against the empty `tekton_staging` database.
 
 ### Seed Roles and a First Admin
 

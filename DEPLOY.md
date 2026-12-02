@@ -141,9 +141,16 @@ Save and exit: `Ctrl+O`, Enter, `Ctrl+X`
 ### Run Database Migrations
 
 ```bash
-# Still inside the backend folder with venv active
+# For a new, empty database, follow the repository's migration history:
+alembic upgrade 39da0c033061
+alembic stamp f5d7fa826dc4
 alembic upgrade head
 ```
+
+The migration history has two initial-schema roots. For an empty database, apply
+the original linear history and stamp the server-bootstrap merge point as above;
+do not run `alembic upgrade head` alone. Existing databases already at the merge
+point or later should continue to use `alembic upgrade head`.
 
 ### Seed Initial Roles (run once)
 
